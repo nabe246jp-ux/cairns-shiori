@@ -820,20 +820,20 @@
 
   <section id="rentacar" role="tabpanel" aria-labelledby="nav-rentacar" hidden>
     <h2>レンタカー</h2>
-    <p class="section-note">受け取りは Day 2（8/28・金）早朝、ケアンズ空港の営業所で。予約が決まったらここに詳細を追記します。</p>
+    <p class="section-note">受け取りは Day 2（8/28・金）早朝、ケアンズ空港の営業所で。Budget で予約済みです。</p>
 
     <div class="booking">
-      <span>予約状況</span>
-      <span class="code">未定</span>
-      <span style="color: var(--sub); font-size: 13px;">会社・車種が決まったら教えてください</span>
+      <span>予約番号</span>
+      <span class="code">725273558</span>
+      <span style="color: var(--sub); font-size: 13px;">Budget／Toyota Land Cruiser Prado級（SUV・5人乗り・オートマ）7日間 ¥141,606・走行距離無制限・キャンセル無料</span>
     </div>
     <div style="height: 16px;"></div>
 
     <div class="info-grid">
       <div class="info-card">
         <div class="label">受け取り</div>
-        <div class="value">8/28（金）早朝・空港</div>
-        <div class="note">4:30着 → 入国後そのまま受取。早朝カウンターの営業時間を予約時に要確認</div>
+        <div class="value">8/28（金）5:00・空港</div>
+        <div class="note">Budgetカウンターは空港ターミナル内。JQ26が4:30着なので入国・荷物受取を終えてちょうど良い時間。早朝の営業開始時刻は現地到着前に一度確認を</div>
       </div>
       <div class="info-card">
         <div class="label">返却</div>
@@ -1338,6 +1338,7 @@
 
     <div class="tabs" role="tablist" aria-label="持ち物・準備">
       <button role="tab" id="tab-must" aria-selected="true" aria-controls="panel-must">必須</button>
+      <button role="tab" id="tab-buy" aria-selected="false" aria-controls="panel-buy">買い物リスト</button>
       <button role="tab" id="tab-nice" aria-selected="false" aria-controls="panel-nice">あると快適</button>
       <button role="tab" id="tab-tips" aria-selected="false" aria-controls="panel-tips">おすすめ・豆知識</button>
     </div>
@@ -1361,13 +1362,58 @@
         <div class="cat">健康・薬</div>
         <label><input type="checkbox" data-k="medicine"><span>常備薬・子どもの薬・絆創膏</span></label>
         <div class="cat">アクティビティ予約</div>
-        <label><input type="checkbox" data-k="sunlover"><span>Sunlover Moore Reef クルーズ（8/29・4人分）</span></label>
-        <label><input type="checkbox" data-k="ksr"><span>キュランダ鉄道 往復（8/30・フレッシュウォーター駅発9:50／帰り15:30）</span></label>
+        <label><input type="checkbox" data-k="sunlover"><span>Sunlover Moore Reef クルーズ（8/29・7人分）<b>予約済み 211256686</b> ／ 当日は決済に使ったVisaカードとパスポートを持参</span></label>
+        <label><input type="checkbox" data-k="ksr"><span>キュランダ鉄道 往復（8/30・7人／行き普通・帰りゴールド）フレッシュウォーター駅 <b>9:55発</b>／帰りキュランダ15:30発 ※臨時ダイヤ。申込済み・返信待ち</span></label>
         <label><input type="checkbox" data-k="rocco"><span>Rocco ディナー予約（8/31）</span></label>
         <label><input type="checkbox" data-k="salsa"><span>Salsa Bar &amp; Grill ランチ予約（9/1）</span></label>
         <div class="cat">出発前にやること</div>
         <label><input type="checkbox" data-k="checkin1"><span>往路オンラインチェックイン（8/25 20:05〜可能）</span></label>
         <label><input type="checkbox" data-k="checkin2"><span>復路オンラインチェックイン（9/1 11:40〜可能）</span></label>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-buy" role="tabpanel" aria-labelledby="tab-buy" hidden>
+      <p class="section-note">出発前に「買う」ものだけを優先順にまとめました。すでに持っているものは飛ばしてOK。</p>
+      <div class="checklist">
+        <div class="cat">1. これがないと困る</div>
+        <label><input type="checkbox" data-k="buyplug"><span><b>Oタイプ変換プラグ（2〜3個）</b>／形が違うので、ないと充電が一切できません</span></label>
+        <label><input type="checkbox" data-k="buyusb"><span><b>USB複数ポート充電器（240V対応・4〜6口）</b>／プラグ1個で家族全員分を充電できる。日本の電源タップは125V用なので不可、買うなら「海外対応250V」表記のもの</span></label>
+        <label><input type="checkbox" data-k="buysun"><span><b>日焼け止め SPF50+（多め）</b>／冬でも紫外線は日本の真夏並み。リップクリームも</span></label>
+        <label><input type="checkbox" data-k="buysea"><span><b>酔い止め（大人用・子ども用）</b>／リーフまで片道90分。子ども用は日本から持参を</span></label>
+        <label><input type="checkbox" data-k="buyesim"><span><b>eSIM（Telstra回線を選ぶ）</b>／高原・モスマン方面は他社回線だと圏外区間あり。ナビが止まると困ります</span></label>
+
+        <div class="cat">2. 買っておくと快適</div>
+        <label><input type="checkbox" data-k="buyhat"><span><b>あご紐付きの帽子</b>／船のデッキとポンツーンは風が強く、紐なしは高確率で海に飛ばされます</span></label>
+        <label><input type="checkbox" data-k="buypillow"><span><b>ネックピロー</b>／往路は機内泊7時間半。4:30着でそのまま丸一日動くので、寝られるかが初日を左右します</span></label>
+        <label><input type="checkbox" data-k="buydrybag"><span><b>防水ドライバッグ（20L程度）</b>／リーフの日に濡れた水着・タオル・貴重品をまとめて放り込める</span></label>
+        <label><input type="checkbox" data-k="buymount"><span><b>車載スマホホルダー</b>／慣れない左側通行＋ラウンドアバウトをナビ見ながら走ります。1,000円程度で可</span></label>
+        <label><input type="checkbox" data-k="buywatercase"><span><b>防水スマホケース（浮くタイプ）</b>／リーフの日が写真のハイライト。GoProまでは不要</span></label>
+        <label><input type="checkbox" data-k="buyshoes"><span><b>ウォーターシューズ</b>／ポンツーンのデッキとモスマン渓谷の川遊び、両方で活躍</span></label>
+        <label><input type="checkbox" data-k="buysunglass"><span><b>サングラス</b>／ポートダグラス往復は朝が東向き・帰りが西向きで、まぶしさがきつい</span></label>
+        <label><input type="checkbox" data-k="buyrash"><span><b>ラッシュガード（長袖）</b>／船ではラッシュスーツを貸してくれるので、主にホテルのプール用</span></label>
+
+        <div class="cat">3. 薬・子ども向け</div>
+        <label><input type="checkbox" data-k="buyitch"><span><b>かゆみ止め・虫刺され薬</b>／熱帯雨林で刺されたとき用</span></label>
+        <label><input type="checkbox" data-k="buyaftersun"><span><b>アフターサン（アロエジェル）</b>／高確率で焼けます</span></label>
+        <label><input type="checkbox" data-k="buypicaridin"><span><b>イカリジン（ピカリジン）の虫除け</b>／子ども用。ディートより肌に優しく年齢制限がゆるい。友田家の4歳用にも</span></label>
+
+        <div class="cat">4. 現地で買えばOK（荷物を減らす）</div>
+        <label><input type="checkbox" data-k="buylocalrepel"><span><b>虫除けスプレー（大人用）</b>／現地の <b>Bushman</b> や <b>Aerogard</b> は濃度が高くよく効く。スーパー・薬局でAUD$10程度</span></label>
+        <label><input type="checkbox" data-k="buylocalsun"><span><b>日焼け止めの買い足し</b>／Coles・Woolworthsで安く高品質なものが買えます</span></label>
+      </div>
+
+      <div class="alert">
+        <b>⚠ 買うときの注意 — オーストラリアの検疫は世界一厳しいレベルです。</b>
+        子どものおやつを選ぶときだけ気をつけてください。<b>肉製品は持ち込み不可</b>（ビーフジャーキー、肉入りカップ麺、レトルトカレーも対象）。生の果物・野菜・種子類もNG。
+        市販の菓子・チョコ・スナック・クッキーは問題ありません。<b>申告カードで「食品あり」に正直にチェックすれば大丈夫</b>ですが、申告漏れはその場で罰金AUD$1,800〜です。
+      </div>
+
+      <div class="alert">
+        <b>買わなくていいもの。</b>
+        <b>シュノーケル用具</b>（Sunloverがマスク・シュノーケル・フィン・ラッシュスーツを貸してくれます）／
+        <b>大量の現金両替</b>（カードがほぼどこでも使えます。AUD$100〜200で十分）／
+        <b>傘</b>（乾季なので雨はほぼ降りません）。
+        <b>おにやんま君</b>は効果を確かめた科学的データがなく、想定している虫も日本のもの。持っていくなら「気休めの補助」として、本命はディート／イカリジンのスプレーで。
       </div>
     </div>
 
