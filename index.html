@@ -584,6 +584,54 @@
   }
   .checklist .cat:first-child { margin-top: 0; }
 
+  /* ---- 持ち物表 ---- */
+  .packwrap {
+    overflow-x: auto;
+    border: 1px solid var(--panel-edge);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  table.pack { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+  table.pack th, table.pack td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--panel-edge);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.pack thead th {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--sub);
+    font-weight: 600;
+    background: var(--accent-soft);
+    white-space: nowrap;
+  }
+  table.pack tr:last-child td { border-bottom: none; }
+  table.pack td.ck { width: 34px; }
+  table.pack td.q { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--sub); }
+  table.pack td.item { font-weight: 600; min-width: 9em; }
+  table.pack td.note { color: var(--sub); font-size: 12.5px; line-height: 1.65; }
+  table.pack td.note b { color: var(--ink); }
+  table.pack input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+  table.pack input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  table.pack tr.row:has(input:checked) { opacity: 0.42; }
+  table.pack tr.row:has(input:checked) td.item { text-decoration: line-through; }
+  table.pack tr.grp td {
+    background: var(--accent-soft);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    font-weight: 600;
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+  table.pack tr.grp td span { letter-spacing: 0; font-weight: 400; color: var(--sub); margin-left: 10px; font-size: 11.5px; }
+  .zone { display: inline-block; font-size: 10.5px; font-weight: 600; border-radius: 4px; padding: 2px 7px; white-space: nowrap; }
+  .zone.body { background: var(--coral); color: #fff; }
+  .zone.cabin { background: var(--accent); color: #fff; }
+  .zone.hold { background: var(--panel-edge); color: var(--sub); }
+
   /* ---- タブ（セクション内） ---- */
   .tabs {
     display: flex;
@@ -647,6 +695,9 @@
     section { margin-top: 28px; }
     header.cover { padding: 32px 0 20px; }
     .dayplan, .flight, .info-card, .resto, .tip-list li, .choice { box-shadow: none; break-inside: avoid; }
+    .packwrap { box-shadow: none; overflow: visible; }
+    table.pack { font-size: 10.5px; min-width: 0; }
+    table.pack tr { break-inside: avoid; }
     figure.photo img { max-height: 200px; object-fit: cover; }
     a { color: inherit; text-decoration: none; }
     .maplinks a::before { content: ""; }
@@ -1341,6 +1392,7 @@
 
     <div class="tabs" role="tablist" aria-label="持ち物・準備">
       <button role="tab" id="tab-must" aria-selected="true" aria-controls="panel-must">必須</button>
+      <button role="tab" id="tab-pack" aria-selected="false" aria-controls="panel-pack">持ち物表</button>
       <button role="tab" id="tab-buy" aria-selected="false" aria-controls="panel-buy">買い物リスト</button>
       <button role="tab" id="tab-nice" aria-selected="false" aria-controls="panel-nice">あると快適</button>
       <button role="tab" id="tab-tips" aria-selected="false" aria-controls="panel-tips">おすすめ・豆知識</button>
@@ -1372,6 +1424,129 @@
         <div class="cat">出発前にやること</div>
         <label><input type="checkbox" data-k="checkin1"><span>往路オンラインチェックイン（8/25 20:05〜可能）</span></label>
         <label><input type="checkbox" data-k="checkin2"><span>復路オンラインチェックイン（9/1 11:40〜可能）</span></label>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-pack" role="tabpanel" aria-labelledby="tab-pack" hidden>
+      <p class="section-note">田邊家4人分の目安です（友田家は別途）。チェックは自動保存されるので、荷造りしながら潰していけます。印刷にも対応。</p>
+
+      <div class="alert">
+        <b>荷造りの前に、この3つだけ。</b>
+        <b>①モバイルバッテリーと予備電池は預け荷物に入れられません</b>（機内持込のみ・航空法）。
+        <b>②液体は機内持込だと100ml以下の容器のみ</b>なので、日焼け止め・虫除け・化粧水は預け荷物へ。
+        <b>③常備薬・パスポート・羽織りは機内持込に。</b>預け荷物が遅れても困らないようにしておきます。
+      </div>
+
+      <div class="packwrap">
+        <table class="pack">
+          <thead>
+            <tr><th></th><th>品目</th><th>数</th><th>区分・メモ</th></tr>
+          </thead>
+          <tbody>
+          <tr class="grp"><td colspan="4">書類・貴重品<span>1つのポーチにまとめて、常に手元に</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkpass"></td><td class="item">パスポート</td><td class="q">4</td><td class="note"><span class="zone body">身につける</span><br>残存期間6ヶ月以上を確認。<b>ETAはこのパスポートに紐づいています</b></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pketicket"></td><td class="item">航空券の控え（PL72YF）</td><td class="q">1</td><td class="note"><span class="zone body">身につける</span><br>スマホに保存＋紙も1部あると安心</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkvisacard"></td><td class="item">決済に使ったVisaカード</td><td class="q">1</td><td class="note"><span class="zone body">身につける</span><br><b>8/29の船のチェックインで提示必須</b>。忘れると乗船手続きで揉めます</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkcards"></td><td class="item">クレジットカード（Visa/Master）</td><td class="q">2枚以上</td><td class="note"><span class="zone body">身につける</span><br>ダイナースは豪州でほぼ使えません。<b>利用可能枠の余裕も確認</b></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkcash"></td><td class="item">現金 AUD$100〜200</td><td class="q">—</td><td class="note"><span class="zone body">身につける</span><br>ほぼカードで足ります。マーケットの小銭用に少し</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkjpy"></td><td class="item">日本円（帰国時の交通費）</td><td class="q">—</td><td class="note"><span class="zone cabin">機内</span><br>空港から自宅までの分</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkidp"></td><td class="item">国際運転免許証</td><td class="q">運転者分</td><td class="note"><span class="zone cabin">機内</span><br><b>日本の免許証とセットで携帯が義務</b></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkjplic"></td><td class="item">日本の運転免許証</td><td class="q">運転者分</td><td class="note"><span class="zone cabin">機内</span><br>上とセット。片方だけでは無効</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkinsure"></td><td class="item">海外旅行保険の証書</td><td class="q">1</td><td class="note"><span class="zone cabin">機内</span><br>スマホに保存でも可。緊急連絡先を控えておく</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkbookings"></td><td class="item">各予約番号の控え</td><td class="q">—</td><td class="note"><span class="zone cabin">機内</span><br>ホテル1988SG344660 ／ 車725273558 ／ 船211256686 ／ 鉄道#1015317</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkpen"></td><td class="item">ボールペン</td><td class="q">2</td><td class="note"><span class="zone cabin">機内</span><br><b>機内で入国カードを書きます</b>。借りられないことも</td></tr>
+          <tr class="grp"><td colspan="4">電子機器<span>モバイルバッテリーは預け荷物に入れられません</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkplug"></td><td class="item">Oタイプ変換プラグ</td><td class="q">2〜3</td><td class="note"><span class="zone cabin">機内</span><br>これがないと<b>充電が一切できません</b>。最重要</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkusbc"></td><td class="item">USB複数ポート充電器（240V対応）</td><td class="q">1</td><td class="note"><span class="zone cabin">機内</span><br>プラグ1個で家族全員分を充電。ホテルのコンセントは少ない</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkcable"></td><td class="item">充電ケーブル</td><td class="q">人数分＋予備</td><td class="note"><span class="zone cabin">機内</span><br>1本余分に。断線すると詰みます</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkbatt"></td><td class="item">モバイルバッテリー</td><td class="q">1〜2</td><td class="note"><span class="zone cabin">機内</span><br><b>預け入れ禁止・機内持込のみ</b>（航空法）</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkphone"></td><td class="item">スマホ</td><td class="q">4</td><td class="note"><span class="zone body">身につける</span><br>eSIM（Telstra回線）を出発前に設定</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkmount"></td><td class="item">車載スマホホルダー</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>左側通行＋ラウンドアバウトをナビ見ながら走ります</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkcamera"></td><td class="item">カメラ・SDカード</td><td class="q">1式</td><td class="note"><span class="zone cabin">機内</span><br>予備バッテリーは<b>機内持込のみ</b></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkwpcase"></td><td class="item">防水スマホケース（浮くタイプ）</td><td class="q">1〜2</td><td class="note"><span class="zone hold">預け</span><br>8/29のリーフで活躍</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkearphone"></td><td class="item">イヤホン</td><td class="q">人数分</td><td class="note"><span class="zone cabin">機内</span><br>機内用。往路は夜行7時間半</td></tr>
+          <tr class="grp"><td colspan="4">衣類（1人あたり・7泊）<span>日中26℃前後／朝晩18℃前後</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pktops"></td><td class="item">Tシャツ・トップス</td><td class="q">5〜6</td><td class="note"><span class="zone hold">預け</span><br>途中で洗濯するなら4枚でも回ります</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkshorts"></td><td class="item">短パン・スカート</td><td class="q">3〜4</td><td class="note"><span class="zone hold">預け</span><br>日中は真夏の服装でOK</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkpants"></td><td class="item">長ズボン</td><td class="q">1〜2</td><td class="note"><span class="zone hold">預け</span><br>朝晩・高原ドライブ・虫対策に</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkjacket"></td><td class="item">薄手の羽織り</td><td class="q">1</td><td class="note"><span class="zone cabin">機内</span><br><b>機内・鉄道・朝晩</b>で必ず使います。機内持込へ</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkunder"></td><td class="item">下着・靴下</td><td class="q">7セット</td><td class="note"><span class="zone hold">預け</span><br>洗濯するなら4〜5セット</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkpajama"></td><td class="item">パジャマ</td><td class="q">1〜2</td><td class="note"><span class="zone hold">預け</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkswim"></td><td class="item">水着</td><td class="q">2</td><td class="note"><span class="zone hold">預け</span><br><b>2枚推奨</b>。1日では乾きません</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkrash"></td><td class="item">ラッシュガード（長袖）</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>船ではラッシュスーツを借りられるので主にプール用</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkhat"></td><td class="item">帽子（あご紐付き）</td><td class="q">1</td><td class="note"><span class="zone cabin">機内</span><br><b>紐なしは船で海に飛ばされます</b></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pksung"></td><td class="item">サングラス</td><td class="q">1</td><td class="note"><span class="zone body">身につける</span><br>海岸ドライブのまぶしさ対策にも</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkshoes"></td><td class="item">スニーカー</td><td class="q">履いていく</td><td class="note"><span class="zone body">身につける</span><br>キュランダの散策で使用</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pksandal"></td><td class="item">ビーチサンダル</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>ホテル・プール用</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkwshoes"></td><td class="item">ウォーターシューズ</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>ポンツーンのデッキとモスマン渓谷の川遊び</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkdress"></td><td class="item">きれいめの服</td><td class="q">1セット</td><td class="note"><span class="zone hold">預け</span><br><b>8/31 Roccoのディナー用</b>。短パン・サンダルは避けたい</td></tr>
+          <tr class="grp"><td colspan="4">8/29 リーフの日に持って出るもの<span>前夜にまとめておくと朝が楽です</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd1card"></td><td class="item">Visaカード＋パスポート</td><td class="q">—</td><td class="note"><b>チェックインで提示必須</b>（8:45〜9:45／9:45厳守）</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd1sea"></td><td class="item">酔い止め</td><td class="q">人数分</td><td class="note"><b>乗船30分前に服用</b>。朝食は軽めに</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd1bag"></td><td class="item">防水ドライバッグ（20L）</td><td class="q">1</td><td class="note">濡れた水着・タオル・貴重品をまとめて</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd1towel"></td><td class="item">速乾タオル</td><td class="q">人数分</td><td class="note">ホテルのタオルは持ち出し不可のことも</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd1wet"></td><td class="item">濡れた水着用の防水袋</td><td class="q">2〜3</td><td class="note">ジップロック大でも代用可</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd1sun"></td><td class="item">日焼け止め（塗り直し用）</td><td class="q">1</td><td class="note">海に優しいタイプだとなお良い</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd1cash"></td><td class="item">現金少々</td><td class="q">—</td><td class="note">船内の写真購入などに</td></tr>
+          <tr class="grp"><td colspan="4">8/30 キュランダの日に持って出るもの<span>荷物制限があるので詰めすぎ注意</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd2pack"></td><td class="item">デイパック</td><td class="q">1〜2</td><td class="note"><b>座席の下に入るサイズ・高さ25cm以内</b>。駅にロッカーなし</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd2drink"></td><td class="item">冷えた飲み物</td><td class="q">人数分</td><td class="note"><b>車内は冷房なし・車内販売なし</b></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd2snack"></td><td class="item">軽食・おやつ</td><td class="q">—</td><td class="note">持ち込みOK。2時間の乗車です</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd2rego"></td><td class="item">車のナンバー控え</td><td class="q">—</td><td class="note"><b>チェックイン時に伝えると駐車場が無料</b>（Cairns Central）</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd2pay"></td><td class="item">支払い $877.50</td><td class="q">—</td><td class="note"><b>当日、駅の窓口で</b>。Visa・Mastercard・EFTPOS可</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd2bug"></td><td class="item">虫除け</td><td class="q">1</td><td class="note">熱帯雨林用</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkd2coin"></td><td class="item">小銭</td><td class="q">—</td><td class="note">キュランダのマーケット用</td></tr>
+          <tr class="grp"><td colspan="4">洗面・衛生<span>ホテルにあるもの／ないものを見極めて</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pktooth"></td><td class="item">歯ブラシ・歯磨き粉</td><td class="q">人数分</td><td class="note"><span class="zone hold">預け</span><br><b>豪州のホテルは歯ブラシを置きません</b>。必ず持参</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkskin"></td><td class="item">洗顔・スキンケア</td><td class="q">1式</td><td class="note"><span class="zone hold">預け</span><br>液体が100mlを超えるなら預け荷物へ</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkshave"></td><td class="item">髭剃り</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>刃物は預け荷物に</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkcontact"></td><td class="item">コンタクト・洗浄液・メガネ</td><td class="q">—</td><td class="note"><span class="zone cabin">機内</span><br>予備のメガネもあると安心</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkhygiene"></td><td class="item">生理用品</td><td class="q">—</td><td class="note"><span class="zone hold">預け</span><br>現地でも買えますが使い慣れたものを</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pklaundry"></td><td class="item">携帯洗剤・洗濯ネット</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>7泊なので途中で洗濯すると荷物が減ります</td></tr>
+          <tr class="grp"><td colspan="4">薬・救急<span>常備薬は必ず機内持込へ（預け荷物の遅延対策）</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkmed"></td><td class="item">常備薬・処方薬</td><td class="q">—</td><td class="note"><span class="zone cabin">機内</span><br>処方薬は<b>英文の説明書</b>があると入国時に安心</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkseasick"></td><td class="item">酔い止め（大人用・子ども用）</td><td class="q">—</td><td class="note"><span class="zone cabin">機内</span><br><b>子ども用は日本から</b>。現地は用量表示が違います</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkpain"></td><td class="item">解熱鎮痛剤</td><td class="q">1</td><td class="note"><span class="zone cabin">機内</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkstomach"></td><td class="item">胃腸薬・整腸剤</td><td class="q">1</td><td class="note"><span class="zone cabin">機内</span><br>食事が変わると崩しやすい</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkitch"></td><td class="item">かゆみ止め・虫刺され薬</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkbandaid"></td><td class="item">絆創膏</td><td class="q">1箱</td><td class="note"><span class="zone cabin">機内</span><br>ウォーターシューズの靴擦れにも</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkaftersun"></td><td class="item">アフターサン（アロエジェル）</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>高確率で焼けます</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkmask"></td><td class="item">マスク</td><td class="q">数枚</td><td class="note"><span class="zone cabin">機内</span><br>機内の乾燥対策</td></tr>
+          <tr class="grp"><td colspan="4">日差し・虫対策<span>液体類は預け荷物へ（機内は100ml以下の容器のみ）</span></td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pksunscreen"></td><td class="item">日焼け止め SPF50+</td><td class="q">2〜3本</td><td class="note"><span class="zone hold">預け</span><br><b>冬でも紫外線は日本の真夏並み</b>。足りなければ現地で買い足し</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pklip"></td><td class="item">リップクリーム（SPF付き）</td><td class="q">人数分</td><td class="note"><span class="zone hold">どちらでも</span><br>唇も焼けます</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkpicaridin"></td><td class="item">イカリジンの虫除け（子ども用）</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>ディートより肌に優しい</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkadultbug"></td><td class="item">大人用の虫除け</td><td class="q">—</td><td class="note"><b>現地調達がおすすめ</b>。BushmanやAerogardが強力でAUD$10程度</td></tr>
+          <tr class="grp"><td colspan="4">あると便利</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkecobag"></td><td class="item">エコバッグ</td><td class="q">2〜3</td><td class="note"><span class="zone hold">預け</span><br>レジ袋は有料・廃止の店が多い</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkcompress"></td><td class="item">衣類圧縮袋</td><td class="q">数枚</td><td class="note"><span class="zone hold">預け</span><br>帰りのお土産スペース確保にも</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkziploc"></td><td class="item">ジップロック（大小）</td><td class="q">数枚</td><td class="note"><span class="zone hold">預け</span><br>濡れ物・小分け・機内の液体用と万能</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkwipes"></td><td class="item">ウェットティッシュ</td><td class="q">1</td><td class="note"><span class="zone cabin">機内</span><br>機内・車内で重宝</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkpillow"></td><td class="item">ネックピロー</td><td class="q">人数分</td><td class="note"><span class="zone cabin">機内</span><br><b>往路は機内泊7時間半</b>。初日の体力を左右します</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkslipper"></td><td class="item">スリッパ</td><td class="q">人数分</td><td class="note"><span class="zone cabin">機内</span><br>機内とホテルで</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkbinocular"></td><td class="item">双眼鏡</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>高原のカモノハシ・野鳥探しに</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkumbrella"></td><td class="item">折りたたみ傘</td><td class="q">1〜2</td><td class="note"><span class="zone hold">預け</span><br>乾季なのでほぼ不要。念のため</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pknail"></td><td class="item">爪切り</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>刃物なので預け荷物に</td></tr>
+          <tr class="grp"><td colspan="4">子ども向け（17歳・11歳）</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkkidfun"></td><td class="item">機内の暇つぶし</td><td class="q">—</td><td class="note"><span class="zone cabin">機内</span><br><b>動画は出発前にダウンロード</b>を。タブレット・本・ゲーム</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkkidsnack"></td><td class="item">おやつ</td><td class="q">—</td><td class="note"><span class="zone hold">預け</span><br><b>肉製品はNG</b>（ビーフジャーキー・肉入りカップ麺も対象）</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkkidsun"></td><td class="item">子ども用日焼け止め</td><td class="q">1</td><td class="note"><span class="zone hold">預け</span><br>低刺激タイプ</td></tr>
+          <tr class="row"><td class="ck"><input type="checkbox" data-k="pkbottle"></td><td class="item">水筒</td><td class="q">人数分</td><td class="note"><span class="zone hold">預け</span><br>キュランダの車内は冷房なし。あると便利</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert">
+        <b>⚠ 入国時の申告 — オーストラリアの検疫は世界一厳しいレベルです。</b>
+        <b>肉製品・生の果物・野菜・種子類は持ち込み不可</b>（ビーフジャーキー、肉入りカップ麺、レトルトカレーも対象）。
+        市販の菓子・チョコ・スナックは問題ありません。機内で配られる申告カードで<b>「食品を持っている」に正直にチェック</b>すれば、中身を見せるだけで通れます。
+        <b>申告漏れはその場で罰金AUD$1,800〜</b>なので、迷ったら申告する側に倒してください。
+      </div>
+
+      <div class="alert">
+        <b>現地で買えばいいもの。</b>
+        大人用の虫除け（<b>Bushman</b>・<b>Aerogard</b>／薬局・スーパーでAUD$10程度）、日焼け止めの買い足し（Coles・Woolworths）、飲料水、洗剤。
+        <b>シュノーケル用具は不要</b>です（Sunloverがマスク・シュノーケル・フィン・ラッシュスーツを貸してくれます）。
       </div>
     </div>
 
